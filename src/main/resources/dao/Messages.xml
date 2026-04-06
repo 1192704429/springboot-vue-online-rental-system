@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.api.dao.MessagesDao">
+
+    <select id="findList" parameterType="com.house.api.dto.MessagesDTO" resultType="com.house.api.dto.MessagesDTO">
+        select
+        messages.*,
+        users.nick_name,
+        users.tel  as user_tel,
+        users.age,
+        users.sex,
+        users.header_img as user_header_img,
+        homeowner.homeowner_name,
+        homeowner.tel,
+        homeowner.header_img,
+        house.home_name,
+        house.img_url,
+        house.location
+        from messages messages
+        left join users users on messages.user_id = users.id
+		left join homeowner homeowner on messages.homeowner_id = homeowner.id
+		left join house house on messages.house_id = house.id
+        <where>
+            <if test="id != null and id != ''">and messages.id = #{id}</if>
+            <if test="homeownerId != null and homeownerId != ''">and messages.homeowner_id = #{homeownerId}</if>
+            <if test="houseId != null and houseId != ''">and messages.house_id = #{houseId}</if>
+            <if test="userId != null and userId != ''">and messages.user_id = #{userId}</if>
+            <if test="createTime != null and createTime != ''">and messages.create_time = #{createTime}</if>
+            <if test="answer != null and answer != ''">and messages.answer = #{answer}</if>
+            <if test="content != null and content != ''">and messages.content = #{content}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="age != null and age != ''">and users.age = #{age}</if>
+            <if test="sex != null and sex != ''">and users.sex = #{sex}</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+        </where>
+        order by messages.create_time desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.house.api.dto.MessagesDTO" resultType="java.lang.Integer">
+        select count(*) from messages messages
+        left join users users on messages.user_id = users.id
+		left join homeowner homeowner on messages.homeowner_id = homeowner.id
+		left join house house on messages.house_id = house.id
+        <where>
+            <if test="id != null and id != ''">and messages.id = #{id}</if>
+            <if test="homeownerId != null and homeownerId != ''">and messages.homeowner_id = #{homeownerId}</if>
+            <if test="houseId != null and houseId != ''">and messages.house_id = #{houseId}</if>
+            <if test="userId != null and userId != ''">and messages.user_id = #{userId}</if>
+            <if test="createTime != null and createTime != ''">and messages.create_time = #{createTime}</if>
+            <if test="answer != null and answer != ''">and messages.answer = #{answer}</if>
+            <if test="content != null and content != ''">and messages.content = #{content}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="age != null and age != ''">and users.age = #{age}</if>
+            <if test="sex != null and sex != ''">and users.sex = #{sex}</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+        </where>
+    </select>
+
+</mapper>

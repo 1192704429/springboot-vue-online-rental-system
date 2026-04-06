@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.api.dao.StatisticsDao">
+
+    <!-- 柱状图：各区域房源数量 -->
+    <select id="countHouseByArea" resultType="com.house.api.vo.ChartItemVO">
+        SELECT IFNULL(a.area_name, '未分区') AS name,
+               COUNT(h.id) AS value
+        FROM house h
+                 LEFT JOIN area a ON h.area_id = a.id
+        GROUP BY h.area_id, a.area_name
+        ORDER BY value DESC
+    </select>
+
+    <select id="countHouseGroupByStatus" resultType="com.house.api.vo.CodeCountRowVO">
+        SELECT h.status AS code,
+               COUNT(h.id) AS cnt
+        FROM house h
+        GROUP BY h.status
+    </select>
+
+    <select id="countHouseGroupBySaleStatus" resultType="com.house.api.vo.CodeCountRowVO">
+        SELECT h.sale_status AS code,
+               COUNT(h.id) AS cnt
+        FROM house h
+        GROUP BY h.sale_status
+    </select>
+
+    <!-- 折线图：按创建日期统计预约量 -->
+    <select id="countSubscribeCreateTrend" resultType="com.house.api.vo.TrendPointVO">
+        SELECT DATE_FORMAT(s.create_time, '%Y-%m-%d') AS date,
+               COUNT(s.id) AS count
+        FROM subscribes s
+        WHERE s.create_time &gt;= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(s.create_time, '%Y-%m-%d')
+        ORDER BY date ASC
+    </select>
+
+    <select id="countTopHousesBySubscribe" resultType="com.house.api.vo.ChartItemVO">
+        SELECT h.home_name AS name,
+               COUNT(s.id) AS value
+        FROM subscribes s
+                 INNER JOIN house h ON s.house_id = h.id
+        GROUP BY s.house_id, h.home_name
+        ORDER BY value DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

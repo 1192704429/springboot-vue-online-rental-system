@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.api.dao.HouseDao">
+
+    <select id="findList" parameterType="com.house.api.dto.HouseDTO" resultType="com.house.api.dto.HouseDTO">
+        select
+        house.*,
+        homeowner.homeowner_name,
+        homeowner.tel,
+        homeowner.header_img,
+        area.area_name
+        from house house
+        left join homeowner homeowner on house.homeowner_id = homeowner.id
+		left join area area on house.area_id = area.id
+        <where>
+            <if test="id != null and id != ''">and house.id = #{id}</if>
+            <if test="homeownerId != null and homeownerId != ''">and house.homeowner_id = #{homeownerId}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="detailUrl != null and detailUrl != ''">and house.detail_url = #{detailUrl}</if>
+            <if test="price != null and price != ''">and house.price = #{price}</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+            <if test="area != null and area != ''">and house.area = #{area}</if>
+            <if test="abaft != null and abaft != ''">and house.abaft = #{abaft}</if>
+            <if test="houseType != null and houseType != ''">and house.house_type = #{houseType}</if>
+            <if test="tags != null and tags != ''">and house.tags = #{tags}</if>
+            <if test="createTime != null and createTime != ''">and house.create_time = #{createTime}</if>
+            <if test="numberStr != null and numberStr != ''">and house.number_str = #{numberStr}</if>
+            <if test="detail != null and detail != ''">and house.detail = #{detail}</if>
+            <if test="isAll != null and isAll != ''">and house.is_all = #{isAll}</if>
+            <if test="subscribe != null and subscribe != ''">and house.subscribe = #{subscribe}</if>
+            <if test="areaId != null and areaId != ''">and house.area_id = #{areaId}</if>
+            <if test="status != null and status != ''">and house.status = #{status}</if>
+            <if test="cause != null and cause != ''">and house.cause = #{cause}</if>
+            <if test="phone != null and phone != ''">and house.phone like concat('%',#{phone},'%')</if>
+            <if test="updateTime != null and updateTime != ''">and house.update_time = #{updateTime}</if>
+            <if test="saleStatus != null and saleStatus != ''">and house.sale_status = #{saleStatus}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="areaName != null and areaName != ''">and area.area_name like concat('%',#{areaName},'%')</if>
+        </where>
+        order by house.create_time desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.house.api.dto.HouseDTO" resultType="java.lang.Integer">
+        select count(*) from house house
+        left join homeowner homeowner on house.homeowner_id = homeowner.id
+		left join area area on house.area_id = area.id
+        <where>
+            <if test="id != null and id != ''">and house.id = #{id}</if>
+            <if test="homeownerId != null and homeownerId != ''">and house.homeowner_id = #{homeownerId}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="detailUrl != null and detailUrl != ''">and house.detail_url = #{detailUrl}</if>
+            <if test="price != null and price != ''">and house.price = #{price}</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+            <if test="area != null and area != ''">and house.area = #{area}</if>
+            <if test="abaft != null and abaft != ''">and house.abaft = #{abaft}</if>
+            <if test="houseType != null and houseType != ''">and house.house_type = #{houseType}</if>
+            <if test="tags != null and tags != ''">and house.tags = #{tags}</if>
+            <if test="createTime != null and createTime != ''">and house.create_time = #{createTime}</if>
+            <if test="numberStr != null and numberStr != ''">and house.number_str = #{numberStr}</if>
+            <if test="detail != null and detail != ''">and house.detail = #{detail}</if>
+            <if test="isAll != null and isAll != ''">and house.is_all = #{isAll}</if>
+            <if test="subscribe != null and subscribe != ''">and house.subscribe = #{subscribe}</if>
+            <if test="areaId != null and areaId != ''">and house.area_id = #{areaId}</if>
+            <if test="status != null and status != ''">and house.status = #{status}</if>
+            <if test="cause != null and cause != ''">and house.cause = #{cause}</if>
+            <if test="phone != null and phone != ''">and house.phone like concat('%',#{phone},'%')</if>
+            <if test="updateTime != null and updateTime != ''">and house.update_time = #{updateTime}</if>
+            <if test="saleStatus != null and saleStatus != ''">and house.sale_status = #{saleStatus}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="areaName != null and areaName != ''">and area.area_name like concat('%',#{areaName},'%')</if>
+        </where>
+    </select>
+
+</mapper>

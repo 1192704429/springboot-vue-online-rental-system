@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.api.dao.SubscribesDao">
+
+    <select id="findList" parameterType="com.house.api.dto.SubscribesDTO" resultType="com.house.api.dto.SubscribesDTO">
+        select
+        subscribes.*,
+        house.home_name,
+        house.img_url,
+        house.location,
+        users.nick_name,
+        users.tel  as user_tel,
+        users.header_img as user_header_img,
+        homeowner.homeowner_name,
+        homeowner.tel,
+        homeowner.header_img
+        from subscribes subscribes
+        left join house house on subscribes.house_id = house.id
+		left join users users on subscribes.user_id = users.id
+		left join homeowner homeowner on subscribes.homeowner_id = homeowner.id
+        <where>
+            <if test="id != null and id != ''">and subscribes.id = #{id}</if>
+            <if test="houseId != null and houseId != ''">and subscribes.house_id = #{houseId}</if>
+            <if test="createTime != null and createTime != ''">and subscribes.create_time = #{createTime}</if>
+            <if test="subscribeTime != null and subscribeTime != ''">and subscribes.subscribe_time = #{subscribeTime}</if>
+            <if test="userId != null and userId != ''">and subscribes.user_id = #{userId}</if>
+            <if test="homeownerId != null and homeownerId != ''">and subscribes.homeowner_id = #{homeownerId}</if>
+            <if test="remark != null and remark != ''">and subscribes.remark = #{remark}</if>
+            <if test="status != null and status != ''">and subscribes.status = #{status}</if>
+            <if test="cause != null and cause != ''">and subscribes.cause = #{cause}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+        </where>
+        order by subscribes.create_time desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.house.api.dto.SubscribesDTO" resultType="java.lang.Integer">
+        select count(*) from subscribes subscribes
+        left join house house on subscribes.house_id = house.id
+		left join users users on subscribes.user_id = users.id
+		left join homeowner homeowner on subscribes.homeowner_id = homeowner.id
+        <where>
+            <if test="id != null and id != ''">and subscribes.id = #{id}</if>
+            <if test="houseId != null and houseId != ''">and subscribes.house_id = #{houseId}</if>
+            <if test="createTime != null and createTime != ''">and subscribes.create_time = #{createTime}</if>
+            <if test="subscribeTime != null and subscribeTime != ''">and subscribes.subscribe_time = #{subscribeTime}</if>
+            <if test="userId != null and userId != ''">and subscribes.user_id = #{userId}</if>
+            <if test="homeownerId != null and homeownerId != ''">and subscribes.homeowner_id = #{homeownerId}</if>
+            <if test="remark != null and remark != ''">and subscribes.remark = #{remark}</if>
+            <if test="status != null and status != ''">and subscribes.status = #{status}</if>
+            <if test="cause != null and cause != ''">and subscribes.cause = #{cause}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+        </where>
+    </select>
+
+</mapper>

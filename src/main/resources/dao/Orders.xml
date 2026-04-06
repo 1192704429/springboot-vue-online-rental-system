@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.api.dao.OrdersDao">
+
+    <select id="findList" parameterType="com.house.api.dto.OrdersDTO" resultType="com.house.api.dto.OrdersDTO">
+        select
+        orders.*,
+        users.nick_name,
+        users.tel,
+        users.header_img,
+        homeowner.homeowner_name,
+        homeowner.tel,
+        homeowner.header_img,
+        house.home_name,
+        house.img_url,
+        house.location
+        from orders orders
+        left join users users on orders.user_id = users.id
+		left join homeowner homeowner on orders.homeowner_id = homeowner.id
+		left join house house on orders.house_id = house.id
+        <where>
+            <if test="id != null and id != ''">and orders.id = #{id}</if>
+            <if test="userId != null and userId != ''">and orders.user_id = #{userId}</if>
+            <if test="houseId != null and houseId != ''">and orders.house_id = #{houseId}</if>
+            <if test="homeownerId != null and homeownerId != ''">and orders.homeowner_id = #{homeownerId}</if>
+            <if test="createTime != null and createTime != ''">and orders.create_time = #{createTime}</if>
+            <if test="startTime != null and startTime != ''">and orders.start_time = #{startTime}</if>
+            <if test="endTime != null and endTime != ''">and orders.end_time = #{endTime}</if>
+            <if test="contractUrl != null and contractUrl != ''">and orders.contract_url = #{contractUrl}</if>
+            <if test="contractImg != null and contractImg != ''">and orders.contract_img = #{contractImg}</if>
+            <if test="contractTitle != null and contractTitle != ''">and orders.contract_title like concat('%',#{contractTitle},'%')</if>
+            <if test="money != null and money != ''">and orders.money = #{money}</if>
+            <if test="isPay != null and isPay != ''">and orders.is_pay = #{isPay}</if>
+            <if test="status != null and status != ''">and orders.status = #{status}</if>
+            <if test="cause != null and cause != ''">and orders.cause = #{cause}</if>
+            <if test="remark != null and remark != ''">and orders.remark = #{remark}</if>
+            <if test="evaluate != null and evaluate != ''">and orders.evaluate = #{evaluate}</if>
+            <if test="evaluateTime != null and evaluateTime != ''">and orders.evaluate_time = #{evaluateTime}</if>
+            <if test="houseStar != null and houseStar != ''">and orders.house_star = #{houseStar}</if>
+            <if test="serviceStar != null and serviceStar != ''">and orders.service_star = #{serviceStar}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+        </where>
+        order by orders.create_time desc
+
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.house.api.dto.OrdersDTO" resultType="java.lang.Integer">
+        select count(*) from orders orders
+        left join users users on orders.user_id = users.id
+		left join homeowner homeowner on orders.homeowner_id = homeowner.id
+		left join house house on orders.house_id = house.id
+        <where>
+            <if test="id != null and id != ''">and orders.id = #{id}</if>
+            <if test="userId != null and userId != ''">and orders.user_id = #{userId}</if>
+            <if test="houseId != null and houseId != ''">and orders.house_id = #{houseId}</if>
+            <if test="homeownerId != null and homeownerId != ''">and orders.homeowner_id = #{homeownerId}</if>
+            <if test="createTime != null and createTime != ''">and orders.create_time = #{createTime}</if>
+            <if test="startTime != null and startTime != ''">and orders.start_time = #{startTime}</if>
+            <if test="endTime != null and endTime != ''">and orders.end_time = #{endTime}</if>
+            <if test="contractUrl != null and contractUrl != ''">and orders.contract_url = #{contractUrl}</if>
+            <if test="contractImg != null and contractImg != ''">and orders.contract_img = #{contractImg}</if>
+            <if test="contractTitle != null and contractTitle != ''">and orders.contract_title like concat('%',#{contractTitle},'%')</if>
+            <if test="money != null and money != ''">and orders.money = #{money}</if>
+            <if test="isPay != null and isPay != ''">and orders.is_pay = #{isPay}</if>
+            <if test="status != null and status != ''">and orders.status = #{status}</if>
+            <if test="cause != null and cause != ''">and orders.cause = #{cause}</if>
+            <if test="remark != null and remark != ''">and orders.remark = #{remark}</if>
+            <if test="evaluate != null and evaluate != ''">and orders.evaluate = #{evaluate}</if>
+            <if test="evaluateTime != null and evaluateTime != ''">and orders.evaluate_time = #{evaluateTime}</if>
+            <if test="houseStar != null and houseStar != ''">and orders.house_star = #{houseStar}</if>
+            <if test="serviceStar != null and serviceStar != ''">and orders.service_star = #{serviceStar}</if>
+            <if test="nickName != null and nickName != ''">and users.nick_name like concat('%',#{nickName},'%')</if>
+            <if test="tel != null and tel != ''">and users.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and users.header_img = #{headerImg}</if>
+            <if test="homeownerName != null and homeownerName != ''">and homeowner.homeowner_name like concat('%',#{homeownerName},'%')</if>
+            <if test="tel != null and tel != ''">and homeowner.tel like concat('%',#{tel},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and homeowner.header_img = #{headerImg}</if>
+            <if test="homeName != null and homeName != ''">and house.home_name like concat('%',#{homeName},'%')</if>
+            <if test="imgUrl != null and imgUrl != ''">and house.img_url = #{imgUrl}</if>
+            <if test="location != null and location != ''">and house.location = #{location}</if>
+        </where>
+    </select>
+
+</mapper>
